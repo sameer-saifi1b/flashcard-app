@@ -1,0 +1,171 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Title */
+  h1 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  /* Flashcard container */
+  .flashcard {
+    width: 500px;
+    height: 300px;
+    perspective: 1000px;
+    margin: 20px auto;
+    cursor: pointer;
+  }
+  
+  /* Inner wrapper for flip */
+  .flashcard .inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+  
+  /* Flip when active */
+  .flashcard.flipped .inner {
+    transform: rotateY(180deg);
+  }
+  
+  /* Front and back */
+  .flashcard .front,
+  .flashcard .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    backface-visibility: hidden;
+    padding: 8px;
+    text-align: center;
+  }
+  
+  .flashcard .back {
+    transform: rotateY(180deg);
+    background: #fef6e4; /* light yellow */
+  }
+  
+  /* Controls */
+  .controls {
+    margin-top: 70px;
+  }
+  
+  button {
+    margin: 6px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    transition: background 0.3s;
+  }
+  
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* Blue - Previous */
+  button:nth-child(1) {
+    background: #007bff;
+  }
+  button:nth-child(1):hover {
+    background: #0056b3;
+  }
+  
+  /* Green - Next */
+  button:nth-child(2) {
+    background: #28a745;
+  }
+  button:nth-child(2):hover {
+    background: #1e7e34;
+  }
+  
+  /* 🔴 Delete Button */
+  .delete-btn {
+    background: #ff3b3b;
+  }
+  .delete-btn:hover {
+    background: #d62828;
+  }
+  
+  /* Gray - Clear All */
+  .clear-btn {
+    background: #6c757d;
+  }
+  .clear-btn:hover {
+    background: #5a6268;
+  }
+  
+  /* 🟠 Reset Button */
+  .reset-btn {
+    background: #ff9800;
+  }
+  .reset-btn:hover {
+    background: #e68900;
+  }
+  
+  /* Add card section */
+  .add-card {
+    margin-top: 30px;
+  }
+  
+  .add-card h2 {
+    margin-bottom: 10px;
+    color: #444;
+  }
+  
+  .add-card input {
+    margin: 6px;
+    padding: 10px;
+    font-size: 1rem;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  .add-card button {
+    background: #17a2b8;
+  }
+  .add-card button:hover {
+    background: #117a8b;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 600px) {
+    .flashcard {
+      width: 90%;
+      height: 200px;
+      font-size: 1.2rem;
+    }
+  
+    .add-card input {
+      width: 90%;
+    }
+  }
+  
